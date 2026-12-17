@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 336" width="980" height="336" role="img">
+<title>Change in pooled ROC AUC after adding regional PET to plasma and demographics</title>
+<rect width="980" height="336" fill="#f7f9fb" rx="12"/>
+<g font-family="Arial, sans-serif" fill="#142d42">
+<text x="32" y="41" font-size="23" font-weight="bold">Does regional PET improve discrimination?</text>
+<text x="32" y="70" font-size="16">Change in ROC AUC (M3R − M1)   ·   Each dot represents one five-fold partition</text>
+<text x="910" y="101" font-size="14" text-anchor="middle" font-weight="bold">MEAN</text>
+<path d="M360.0 108V268" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="360.0" y="291" font-size="15" text-anchor="middle">-0.03</text>
+<path d="M480.0 108V268" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="480.0" y="291" font-size="15" text-anchor="middle">-0.02</text>
+<path d="M600.0 108V268" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="600.0" y="291" font-size="15" text-anchor="middle">-0.01</text>
+<path d="M720.0 108V268" stroke="#354f65" stroke-width="1.5"/>
+<text x="720.0" y="291" font-size="15" text-anchor="middle">0</text>
+<path d="M840.0 108V268" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="840.0" y="291" font-size="15" text-anchor="middle">+0.01</text>
+<text x="32" y="138" font-size="18">Original folds</text>
+<text x="220" y="138" font-size="16" fill="#516a79">n = 1</text>
+<path d="M300 132H840" stroke="#d7e1e8"/>
+<text x="910" y="138" font-size="18" text-anchor="middle" font-weight="bold">+0.0051</text>
+<circle cx="781.32" cy="132" r="5.6" fill="#087f78"/>
+<text x="32" y="193" font-size="18">Stratified reshuffles</text>
+<text x="220" y="193" font-size="16" fill="#516a79">n = 10</text>
+<path d="M300 187H840" stroke="#d7e1e8"/>
+<text x="910" y="193" font-size="18" text-anchor="middle" font-weight="bold">-0.0079</text>
+<circle cx="567.32" cy="187" r="5.6" fill="#43649a"/>
+<circle cx="569.16" cy="175" r="5.6" fill="#43649a"/>
+<circle cx="594.30" cy="187" r="5.6" fill="#43649a"/>
+<circle cx="602.27" cy="175" r="5.6" fill="#43649a"/>
+<circle cx="631.70" cy="187" r="5.6" fill="#43649a"/>
+<circle cx="634.15" cy="175" r="5.6" fill="#43649a"/>
+<circle cx="637.83" cy="199" r="5.6" fill="#43649a"/>
+<circle cx="645.19" cy="187" r="5.6" fill="#43649a"/>
+<circle cx="671.56" cy="187" r="5.6" fill="#43649a"/>
+<circle cx="696.09" cy="187" r="5.6" fill="#43649a"/>
+<text x="32" y="248" font-size="18">PET sites held out</text>
+<text x="220" y="248" font-size="16" fill="#516a79">n = 5</text>
+<path d="M300 242H840" stroke="#d7e1e8"/>
+<text x="910" y="248" font-size="18" text-anchor="middle" font-weight="bold">-0.0123</text>
+<circle cx="342.28" cy="242" r="5.6" fill="#43649a"/>
+<circle cx="584.49" cy="242" r="5.6" fill="#43649a"/>
+<circle cx="618.21" cy="242" r="5.6" fill="#43649a"/>
+<circle cx="650.71" cy="242" r="5.6" fill="#43649a"/>
+<circle cx="665.43" cy="242" r="5.6" fill="#43649a"/>
+<text x="32" y="319" font-size="14" fill="#516a79">Same 293 participants throughout   ·   Original regularization grid   ·   Positive values favor regional fusion</text>
+</g></svg>

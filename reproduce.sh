@@ -10,6 +10,10 @@ if [[ -e outputs || -L outputs ]]; then
     echo 'Refusing to overwrite outputs/. Use a clean checkout or move it aside first.' >&2
     exit 1
 fi
+if [[ ! -x .venv-audit/bin/python ]]; then
+    echo 'Create the Python 3.13 audit environment first. See README.md.' >&2
+    exit 1
+fi
 umask 077
 export MPLBACKEND=Agg MPLCONFIGDIR="$PWD/.mplconfig"
 audit=outputs/ADNI_Cohort_Audit_20261106
@@ -27,4 +31,5 @@ for stage in m1 m2 m3 regional_pet m4; do
     if [[ -f "scripts/verify_${stage}.py" ]]; then python "scripts/verify_${stage}.py"; fi
     python "scripts/report_${stage}.py"
 done
-python scripts/stability.py
+.venv-audit/bin/python scripts/stability.py
+python scripts/check_results.py --compare

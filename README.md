@@ -60,13 +60,17 @@ python3 scripts/check_results.py --render
 Obtain access through [ADNI](https://adni.loni.usc.edu/). See [the input checklist](DATA.md) for the original table names and snapshot assumptions. Place the inputs in a local `database/` directory, or symlink that directory to an existing approved copy.
 
 ```bash
+python3.13 -m venv .venv-audit
+.venv-audit/bin/python -m pip install -r requirements-audit.txt
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 bash reproduce.sh
 ```
 
-The [runner](reproduce.sh) writes to a fresh `outputs/` directory and stops if one already exists. It builds both diagnosis-date audits, prepares the fixed folds, trains the models, checks the predictions and generates local HTML reports. The final step writes `outputs/ADNI4_stability.csv`. The committed `results/` tables remain unchanged.
+The main models use Python 3.12 and scikit-learn 1.9.1. The stability audit uses a [separate Python 3.13 environment](requirements-audit.txt) with scikit-learn 1.7.2 to reproduce the original split behavior. Running both stages under the main environment changed some stability estimates in testing.
+
+The [runner](reproduce.sh) writes to a fresh `outputs/` directory and stops if one already exists. It builds both diagnosis-date audits, prepares the fixed folds, trains the models, checks the predictions and generates local HTML reports. The final step writes `outputs/ADNI4_stability.csv`. The runner compares this file against the published estimates with an absolute tolerance of 1e−8. The committed `results/` tables remain unchanged.
 
 ## Data and acknowledgments
 

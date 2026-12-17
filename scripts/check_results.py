@@ -48,6 +48,24 @@ def validate():
     return groups
 
 
+def compare_rerun():
+    """Check every rerun metric against the corresponding mode and split."""
+    with (RESULTS.parent / "outputs/ADNI4_stability.csv").open(encoding="utf-8-sig") as handle:
+        rerun = list(csv.DictReader(handle))
+    by_key = {(r["mode"], r["k"]): r for r in rerun}
+    check(len(rerun) == len(by_key) == 48, "Expected 48 distinct reruns")
+    for row in read("stability.csv"):
+        key = (row["mode"], row["k"])
+        check(key in by_key, f"Missing rerun {key}")
+        actual = by_key[key]
+        check(row["split"] == actual["split"], f"Split mismatch for {key}")
+        for field, value in row.items():
+            if field not in ("mode", "k", "split"):
+                check(isclose(float(value), float(actual[field]), rel_tol=0, abs_tol=1e-8),
+                      f"{field} differs for {key}. Check the audit environment and input snapshot.")
+    print("All 48 local stability runs match the published estimates within 1e-8.")
+
+
 def plot(groups):
     def x(value):
         return 720 + value * 12000
@@ -88,9 +106,13 @@ def plot(groups):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--render", action="store_true", help="Regenerate results/stability.svg")
+    parser.add_argument("--compare", action="store_true", help="Check the local stability rerun")
+    args = parser.parse_args()
     groups = validate()
+    if args.compare:
+        compare_rerun()
     figure = RESULTS / "stability.svg"
-    if parser.parse_args().render:
+    if args.render:
         figure.write_text(plot(groups), encoding="utf-8")
     check(figure.read_text(encoding="utf-8") == plot(groups), "Chart is stale. Run with --render.")
     print("Verified 7 models, 9 paired comparisons and 48 stability runs.")
